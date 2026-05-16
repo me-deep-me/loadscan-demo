@@ -243,14 +243,32 @@ st.markdown('<div class="ae-label">Crate List</div>', unsafe_allow_html=True)
 st.caption("All dimensions in **mm** · Stackable = another crate can be placed on top")
 
 DEFAULT_CRATES = pd.DataFrame([
-    {"Crate #": 1, "Label": "Wall panels A",  "L (mm)": 2400, "W (mm)": 1200, "H (mm)": 300, "Stackable": True},
-    {"Crate #": 2, "Label": "Wall panels B",  "L (mm)": 2400, "W (mm)": 900,  "H (mm)": 300, "Stackable": True},
-    {"Crate #": 3, "Label": "Door frames",    "L (mm)": 2200, "W (mm)": 600,  "H (mm)": 400, "Stackable": False},
-    {"Crate #": 4, "Label": "HPL sheets",     "L (mm)": 3050, "W (mm)": 1300, "H (mm)": 250, "Stackable": True},
-    {"Crate #": 5, "Label": "Steel profiles", "L (mm)": 3000, "W (mm)": 400,  "H (mm)": 400, "Stackable": False},
-    {"Crate #": 6, "Label": "Accessories",    "L (mm)": 800,  "W (mm)": 600,  "H (mm)": 600, "Stackable": True},
-    {"Crate #": 7, "Label": "Lead shields",   "L (mm)": 1200, "W (mm)": 800,  "H (mm)": 500, "Stackable": False},
-    {"Crate #": 8, "Label": "Glass panels",   "L (mm)": 2000, "W (mm)": 1000, "H (mm)": 200, "Stackable": False},
+    {"Crate #":  1, "Label": "Wall panels A",     "L (mm)": 2400, "W (mm)": 1200, "H (mm)": 300, "Stackable": True},
+    {"Crate #":  2, "Label": "Wall panels A",     "L (mm)": 2400, "W (mm)": 1200, "H (mm)": 300, "Stackable": True},
+    {"Crate #":  3, "Label": "Wall panels A",     "L (mm)": 2400, "W (mm)": 1200, "H (mm)": 300, "Stackable": True},
+    {"Crate #":  4, "Label": "Wall panels B",     "L (mm)": 2400, "W (mm)": 900,  "H (mm)": 300, "Stackable": True},
+    {"Crate #":  5, "Label": "Wall panels B",     "L (mm)": 2400, "W (mm)": 900,  "H (mm)": 300, "Stackable": True},
+    {"Crate #":  6, "Label": "HPL sheets",        "L (mm)": 3050, "W (mm)": 1300, "H (mm)": 250, "Stackable": True},
+    {"Crate #":  7, "Label": "HPL sheets",        "L (mm)": 3050, "W (mm)": 1300, "H (mm)": 250, "Stackable": True},
+    {"Crate #":  8, "Label": "HPL sheets",        "L (mm)": 3050, "W (mm)": 1300, "H (mm)": 250, "Stackable": True},
+    {"Crate #":  9, "Label": "Door frames",       "L (mm)": 2200, "W (mm)": 600,  "H (mm)": 400, "Stackable": False},
+    {"Crate #": 10, "Label": "Door frames",       "L (mm)": 2200, "W (mm)": 600,  "H (mm)": 400, "Stackable": False},
+    {"Crate #": 11, "Label": "Door frames",       "L (mm)": 2200, "W (mm)": 600,  "H (mm)": 400, "Stackable": False},
+    {"Crate #": 12, "Label": "Steel profiles",    "L (mm)": 3000, "W (mm)": 400,  "H (mm)": 400, "Stackable": False},
+    {"Crate #": 13, "Label": "Steel profiles",    "L (mm)": 3000, "W (mm)": 400,  "H (mm)": 400, "Stackable": False},
+    {"Crate #": 14, "Label": "Lead shields",      "L (mm)": 1200, "W (mm)": 800,  "H (mm)": 500, "Stackable": False},
+    {"Crate #": 15, "Label": "Lead shields",      "L (mm)": 1200, "W (mm)": 800,  "H (mm)": 500, "Stackable": False},
+    {"Crate #": 16, "Label": "Glass panels",      "L (mm)": 2000, "W (mm)": 1000, "H (mm)": 200, "Stackable": False},
+    {"Crate #": 17, "Label": "Glass panels",      "L (mm)": 2000, "W (mm)": 1000, "H (mm)": 200, "Stackable": False},
+    {"Crate #": 18, "Label": "Accessories box",   "L (mm)": 800,  "W (mm)": 600,  "H (mm)": 600, "Stackable": True},
+    {"Crate #": 19, "Label": "Accessories box",   "L (mm)": 800,  "W (mm)": 600,  "H (mm)": 600, "Stackable": True},
+    {"Crate #": 20, "Label": "Accessories box",   "L (mm)": 800,  "W (mm)": 600,  "H (mm)": 600, "Stackable": True},
+    {"Crate #": 21, "Label": "Hardware kit",      "L (mm)": 600,  "W (mm)": 400,  "H (mm)": 400, "Stackable": True},
+    {"Crate #": 22, "Label": "Hardware kit",      "L (mm)": 600,  "W (mm)": 400,  "H (mm)": 400, "Stackable": True},
+    {"Crate #": 23, "Label": "Corian panels",     "L (mm)": 3000, "W (mm)": 930,  "H (mm)": 280, "Stackable": True},
+    {"Crate #": 24, "Label": "Corian panels",     "L (mm)": 3000, "W (mm)": 930,  "H (mm)": 280, "Stackable": True},
+    {"Crate #": 25, "Label": "Electrical conduit","L (mm)": 2500, "W (mm)": 300,  "H (mm)": 300, "Stackable": False},
+    {"Crate #": 26, "Label": "Electrical conduit","L (mm)": 2500, "W (mm)": 300,  "H (mm)": 300, "Stackable": False},
 ])
 
 edited = st.data_editor(
@@ -419,93 +437,140 @@ PALETTE = [
 label_color = {lbl: PALETTE[i % len(PALETTE)] for i, lbl in enumerate(all_labels)}
 
 # ── Draw container helper ─────────────────────────────────────────────────────
-def draw_container(cont, C, dpi=130, thumb=False):
-    SCALE = 0.00025 if thumb else 0.00038
-    fig_w = max(4 if thumb else 9, C.length * SCALE)
-    fig_h = max(2 if thumb else 3, C.width  * SCALE)
+def draw_container(cont, C, dpi=110, thumb=False):
+    """
+    Render a top-down 2D load map of a container.
+    Preserves the true L×W aspect ratio of the container.
+    """
+    PAD = 80   # mm padding around the container box
 
-    fig, ax = plt.subplots(figsize=(fig_w, fig_h), dpi=dpi)
-    fig.patch.set_facecolor("#0b1724")
+    if thumb:
+        # Fixed pixel size for overview cards — always 560×220 px @ dpi=90
+        fig_w, fig_h = 6.2, 2.4
+        _dpi = 90
+    else:
+        # Scale so the container fills ~14 inches wide (readable on any screen)
+        TARGET_W_IN = 14.0
+        scale = TARGET_W_IN / (C.length + 2 * PAD)
+        fig_w = TARGET_W_IN
+        fig_h = max(3.0, (C.width + 2 * PAD) * scale)
+        _dpi = dpi
+
+    fig, ax = plt.subplots(figsize=(fig_w, fig_h), dpi=_dpi)
+    fig.patch.set_facecolor("#07101c")
     ax.set_facecolor("#07101c")
 
+    # ── Grid lines ────────────────────────────────────────────────────────────
     if not thumb:
-        step = max(500, (C.length // 10) // 500 * 500)
-        for gx in range(0, C.length + 1, step):
-            ax.axvline(gx, color="#1a2d44", lw=0.3, zorder=0)
-        step_w = max(200, (C.width // 5) // 200 * 200)
-        for gy in range(0, C.width + 1, step_w):
-            ax.axhline(gy, color="#1a2d44", lw=0.3, zorder=0)
+        for gx in range(0, C.length + 1, 1000):
+            ax.axvline(gx, color="#122030", lw=0.5, zorder=0)
+        for gy in range(0, C.width + 1, 500):
+            ax.axhline(gy, color="#122030", lw=0.5, zorder=0)
 
-    # Container outline + waste fill
+    # ── Container box ─────────────────────────────────────────────────────────
     ax.add_patch(mpatches.Rectangle(
         (0, 0), C.length, C.width,
-        linewidth=0, facecolor="#0d1a28",
-        hatch="///" if not thumb else "", edgecolor="#0f2035", zorder=1
+        linewidth=0, facecolor="#0b1928",
+        hatch="///", edgecolor="#0f2035", zorder=1
     ))
-    ax.add_patch(mpatches.FancyBboxPatch(
-        (0, 0), C.length, C.width, boxstyle="square,pad=0",
-        linewidth=1.5 if not thumb else 1.0,
+    ax.add_patch(mpatches.Rectangle(
+        (0, 0), C.length, C.width,
+        linewidth=2.0 if not thumb else 1.2,
         edgecolor="#6aaee8", facecolor="none", zorder=3
     ))
 
+    # ── Crates ────────────────────────────────────────────────────────────────
     for p in cont["placed"]:
-        level  = 0 if p.get("z", 1) == 1 else 1
-        cr     = p["crate"]
-        hex_c  = label_color.get(cr.label, "#6aaee8")
-        hx     = hex_c.lstrip("#")
-        rgb    = tuple(int(hx[i:i+2], 16) / 255 for i in (0, 2, 4))
-        alpha  = 0.82 if level == 0 else 0.42
-        ls     = "-"  if level == 0 else "--"
-        lw     = 0.7  if thumb else (1.0 if level == 0 else 0.8)
+        level = 0 if p.get("z", 1) == 1 else 1
+        cr    = p["crate"]
+        hex_c = label_color.get(cr.label, "#6aaee8")
+        hx    = hex_c.lstrip("#")
+        rgb   = tuple(int(hx[i:i+2], 16) / 255 for i in (0, 2, 4))
+        alpha = 0.88 if level == 0 else 0.45
+        ls    = "-"  if level == 0 else "--"
+        lw    = 1.2  if not thumb else 0.6
 
         ax.add_patch(mpatches.Rectangle(
             (p["x"], p["y"]), p["length"], p["width"],
             linewidth=lw, linestyle=ls,
-            edgecolor="white" if level == 0 else "#88aacc",
-            facecolor=(*rgb, alpha), zorder=4 if level == 0 else 5
+            edgecolor="rgba(255,255,255,0.9)" if level == 0 else "#5588aa",
+            facecolor=(*rgb, alpha),
+            zorder=4 if level == 0 else 5
         ))
 
         if not thumb:
-            cx = p["x"] + p["length"] / 2
-            cy = p["y"] + p["width"]  / 2
-            tag_main = f"#{cr.collo}"
-            tag_dims = f"{int(p['length'])}×{int(p['width'])} mm"
-            tag_lbl  = cr.label[:18] + ("…" if len(cr.label) > 18 else "")
-            if level == 1:
-                tag_main += " ↑L1"
-            fs_main = max(5, min(9, min(p["length"], p["width"]) / 400))
-            fs_sub  = max(4, min(7, min(p["length"], p["width"]) / 600))
-            if p["length"] > 300 and p["width"] > 150:
-                ax.text(cx, cy + p["width"] * 0.12, tag_main,
-                        ha="center", va="center", fontsize=fs_main,
-                        color="white", fontweight="bold", fontfamily="monospace", zorder=6,
-                        path_effects=[pe.withStroke(linewidth=1.5, foreground="#07101c")])
-                ax.text(cx, cy - p["width"] * 0.10, tag_lbl,
-                        ha="center", va="center", fontsize=fs_sub,
-                        color="#aac0d8", fontfamily="monospace", zorder=6,
-                        path_effects=[pe.withStroke(linewidth=1.2, foreground="#07101c")])
-                ax.text(cx, cy - p["width"] * 0.28, tag_dims,
-                        ha="center", va="center", fontsize=max(3.5, fs_sub - 1),
-                        color="#6aaee8", fontfamily="monospace", zorder=6,
-                        path_effects=[pe.withStroke(linewidth=1.0, foreground="#07101c")])
-        elif p["length"] > 600 and p["width"] > 300:
-            ax.text(p["x"] + p["length"] / 2, p["y"] + p["width"] / 2,
-                    f"#{cr.collo}", ha="center", va="center",
-                    fontsize=max(3, min(6, min(p["length"], p["width"]) / 500)),
-                    color="white", fontweight="bold", fontfamily="monospace", zorder=6)
+            cx  = p["x"] + p["length"] / 2
+            cy  = p["y"] + p["width"]  / 2
+            pw  = p["width"]
+            pl  = p["length"]
+            min_side = min(pl, pw)
 
-    ax.set_xlim(-50, C.length + 50)
-    ax.set_ylim(-50, C.width  + 50)
-    ax.set_aspect("equal")
+            # Only label if crate is big enough to read
+            if pl > 200 and pw > 80:
+                # Dynamic font sizes based on crate size in figure pixels
+                # (min_side mm × scale_px/mm) → pixels available for text
+                scale_px_per_mm = (_dpi * fig_h) / (C.width + 2 * PAD)
+                px_h = pw * scale_px_per_mm   # pixel height of crate
+                px_w = pl * scale_px_per_mm   # pixel width of crate
+
+                fs_id  = max(5.5, min(11, px_h * 0.22))
+                fs_lbl = max(4.5, min(9,  px_h * 0.17))
+                fs_dim = max(3.5, min(7,  px_h * 0.13))
+
+                stk_tag = " ↑" if level == 1 else ""
+                rot_tag = " ↻" if p.get("rotated") else ""
+
+                # Main label text
+                lines = [f"#{cr.collo}{stk_tag}{rot_tag}"]
+                if px_h > 28:
+                    short = cr.label[:16] + ("…" if len(cr.label) > 16 else "")
+                    lines.append(short)
+                if px_h > 42:
+                    lines.append(f"{int(pl)}×{int(pw)} mm")
+
+                full_text = "\n".join(lines)
+                ax.text(
+                    cx, cy, full_text,
+                    ha="center", va="center",
+                    fontsize=fs_id, fontfamily="monospace",
+                    color="white", fontweight="bold",
+                    multialignment="center",
+                    bbox=dict(
+                        boxstyle="round,pad=0.25",
+                        facecolor=(*rgb, 0.75),
+                        edgecolor="rgba(255,255,255,0.25)",
+                        linewidth=0.5,
+                    ),
+                    zorder=6,
+                )
+
+        else:
+            # Thumb: only show crate number on larger crates
+            if p["length"] > 500 and p["width"] > 200:
+                scale_px_per_mm = (_dpi * fig_h) / (C.width + 2 * PAD)
+                fs = max(3.5, min(7, p["width"] * scale_px_per_mm * 0.20))
+                ax.text(
+                    p["x"] + p["length"] / 2, p["y"] + p["width"] / 2,
+                    f"#{cr.collo}", ha="center", va="center",
+                    fontsize=fs, color="white", fontweight="bold",
+                    fontfamily="monospace", zorder=6,
+                )
+
+    # ── Axes ──────────────────────────────────────────────────────────────────
+    ax.set_xlim(-PAD, C.length + PAD)
+    ax.set_ylim(-PAD, C.width  + PAD)
+    ax.set_aspect("equal", adjustable="box")
+
     if not thumb:
-        ax.tick_params(colors="#3d5a7a", labelsize=6.5, length=3)
-        ax.set_xlabel("Length (mm)", color="#3d5a7a", fontsize=7, labelpad=4)
-        ax.set_ylabel("Width (mm)",  color="#3d5a7a", fontsize=7, labelpad=4)
+        ax.tick_params(colors="#3a5570", labelsize=7, length=3)
+        ax.set_xlabel("Length (mm)", color="#3a5570", fontsize=7.5, labelpad=5)
+        ax.set_ylabel("Width (mm)",  color="#3a5570", fontsize=7.5, labelpad=5)
+        for spine in ax.spines.values():
+            spine.set_edgecolor("#1a2d44")
     else:
         ax.axis("off")
-    for spine in ax.spines.values():
-        spine.set_edgecolor("#1a2d44")
-    fig.tight_layout(pad=0.3 if thumb else 0.5)
+
+    fig.tight_layout(pad=0.2 if thumb else 0.6)
     return fig
 
 # ── View mode ─────────────────────────────────────────────────────────────────
@@ -584,9 +649,9 @@ else:
             st.session_state.cont_idx = idx + 1
             st.rerun()
 
-    fig = draw_container(cont, C, dpi=130, thumb=False)
+    fig = draw_container(cont, C, dpi=110, thumb=False)
     buf = io.BytesIO()
-    fig.savefig(buf, format="png", dpi=150, bbox_inches="tight",
+    fig.savefig(buf, format="png", dpi=140, bbox_inches="tight",
                 facecolor=fig.get_facecolor())
     buf.seek(0)
     st.pyplot(fig, use_container_width=True)
