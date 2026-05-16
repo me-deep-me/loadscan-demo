@@ -493,7 +493,7 @@ def draw_container(cont, C, dpi=110, thumb=False):
         ax.add_patch(mpatches.Rectangle(
             (p["x"], p["y"]), p["length"], p["width"],
             linewidth=lw, linestyle=ls,
-            edgecolor="rgba(255,255,255,0.9)" if level == 0 else "#5588aa",
+            edgecolor=(1, 1, 1, 0.9) if level == 0 else "#5588aa",
             facecolor=(*rgb, alpha),
             zorder=4 if level == 0 else 5
         ))
@@ -538,7 +538,7 @@ def draw_container(cont, C, dpi=110, thumb=False):
                     bbox=dict(
                         boxstyle="round,pad=0.25",
                         facecolor=(*rgb, 0.75),
-                        edgecolor="rgba(255,255,255,0.25)",
+                        edgecolor=(1, 1, 1, 0.25),
                         linewidth=0.5,
                     ),
                     zorder=6,
