@@ -279,7 +279,7 @@ DEFAULT_CRATES = pd.DataFrame([
 edited = st.data_editor(
     DEFAULT_CRATES,
     num_rows="dynamic",
-    use_container_width=True,
+    width="stretch",
     column_config={
         "Crate #":   st.column_config.NumberColumn("Crate #", width="small", min_value=1, step=1),
         "Label":     st.column_config.TextColumn("Label", width="large"),
@@ -292,7 +292,7 @@ edited = st.data_editor(
 )
 
 st.markdown('<div style="margin-top:1rem;"></div>', unsafe_allow_html=True)
-run = st.button("▶  Run Container Optimizer", type="primary", use_container_width=True)
+run = st.button("▶  Run Container Optimizer", type="primary", width="stretch")
 
 # ── Run optimizer ─────────────────────────────────────────────────────────────
 if run:
@@ -617,7 +617,7 @@ if view_mode == "⊞ Overview":
                 </div>
                 """, unsafe_allow_html=True)
                 fig = draw_container(cont, C, dpi=90, thumb=True)
-                st.pyplot(fig, use_container_width=True)
+                st.pyplot(fig, width="stretch")
                 plt.close(fig)
 
 # ── SINGLE ────────────────────────────────────────────────────────────────────
@@ -634,7 +634,7 @@ else:
 
     nav_l, nav_info, nav_r, nav_dl = st.columns([1, 4, 1, 1])
     with nav_l:
-        if st.button("← Prev", disabled=(idx == 0), use_container_width=True):
+        if st.button("← Prev", disabled=(idx == 0), width="stretch"):
             st.session_state.cont_idx = idx - 1
             st.rerun()
     with nav_info:
@@ -650,7 +650,7 @@ else:
         </div>
         """, unsafe_allow_html=True)
     with nav_r:
-        if st.button("Next →", disabled=(idx == n_cont - 1), use_container_width=True):
+        if st.button("Next →", disabled=(idx == n_cont - 1), width="stretch"):
             st.session_state.cont_idx = idx + 1
             st.rerun()
 
@@ -659,7 +659,7 @@ else:
     fig.savefig(buf, format="png", dpi=140, bbox_inches="tight",
                 facecolor=fig.get_facecolor())
     buf.seek(0)
-    st.pyplot(fig, use_container_width=True)
+    st.pyplot(fig, width="stretch")
     plt.close(fig)
 
     with nav_dl:
@@ -668,7 +668,7 @@ else:
             "⬇ PNG", data=buf,
             file_name=f"loadscan_container_{cont['index']:02d}.png",
             mime="image/png", key="dl_single",
-            use_container_width=True,
+            width="stretch",
         )
 
     # Dot navigator
@@ -721,7 +721,7 @@ for cont in containers_result:
 if detail:
     st.dataframe(
         pd.DataFrame(detail),
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
         height=min(400, 40 + len(detail) * 35),
     )
@@ -744,7 +744,7 @@ for cont in containers_result:
         "Efficiency": f"{cont['eff_area'] * 100:.1f}%",
     })
 
-st.dataframe(pd.DataFrame(summary), use_container_width=True, hide_index=True)
+st.dataframe(pd.DataFrame(summary), width="stretch", hide_index=True)
 
 # ── Footer ─────────────────────────────────────────────────────────────────────
 st.markdown(f"""
